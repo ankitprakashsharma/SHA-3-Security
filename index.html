@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHA-3 in Network Security</title>
+  <!-- Bootstrap CSS (production-ready CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CryptoJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="bg-light">
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand text-primary fw-bold" href="#">🔐 SHA-3 Security</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#what-is">What is SHA-3?</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-works">How it Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tools">Interactive Tools</a></li>
+          <li class="nav-item"><a class="nav-link" href="#applications">Applications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="gradient-bg text-white pt-5 pb-5" style="padding-top:84px;">
+    <div class="container text-center">
+      <h1 class="display-5 fw-bold mb-3">SHA-3 in Network Security</h1>
+      <p class="lead mb-4">Discover the latest cryptographic hash function standard and its crucial role in securing
+        modern digital communications</p>
+      <button onclick="document.getElementById('what-is').scrollIntoView({behavior:'smooth'})"
+        class="btn btn-light btn-lg text-primary">Learn More 🚀</button>
+    </div>
+  </section>
+
+  <!-- What is SHA-3 -->
+  <section id="what-is" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">What is SHA-3?</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <h3 class="h5 text-primary mb-3">The Latest Standard</h3>
+          <p class="text-muted">SHA-3 (Secure Hash Algorithm 3) is the latest member of the Secure Hash Algorithm
+            family, standardized by NIST in 2015. Unlike its predecessors, SHA-3 is based on the Keccak algorithm,
+            offering a fundamentally different approach to cryptographic hashing.</p>
+
+          <h4 class="h6 mt-3">Key Differences from SHA-1/SHA-2:</h4>
+          <ul class="text-muted">
+            <li>Based on sponge construction (not Merkle-Damgård)</li>
+            <li>More resistant to length extension attacks</li>
+            <li>Supports extendable output functions (XOFs)</li>
+            <li>Better security margins</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 bg-light rounded-lg">
+            <h5 class="text-center">SHA-3 Variants</h5>
+            <div class="mt-3">
+              <div class="p-2 bg-white rounded mb-2 border-start border-4 border-primary"><strong>SHA3-224:</strong>
+                224-bit output</div>
+              <div class="p-2 bg-white rounded mb-2 border-start border-4 border-success"><strong>SHA3-256:</strong>
+                256-bit output</div>
+              <div class="p-2 bg-white rounded mb-2 border-start border-4 border-warning"><strong>SHA3-384:</strong>
+                384-bit output</div>
+              <div class="p-2 bg-white rounded border-start border-4 border-danger"><strong>SHA3-512:</strong>
+                512-bit output</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How SHA-3 Works -->
+  <section id="how-works" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">How SHA-3 Works</h2>
+      <div class="row g-3">
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="fs-1 mb-2">🧽</div>
+              <h5 class="card-title text-primary">Sponge Construction</h5>
+              <p class="card-text text-muted">SHA-3 uses a unique sponge construction with two phases: absorbing
+                input data and squeezing out the hash.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="fs-1 mb-2">⬇️</div>
+              <h5 class="card-title text-success">Absorb Phase</h5>
+              <p class="card-text text-muted">Input message is absorbed into the internal state through XOR
+                operations and permutation functions.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="fs-1 mb-2">⬆️</div>
+              <h5 class="card-title text-purple">Squeeze Phase</h5>
+              <p class="card-text text-muted">The desired hash output is squeezed from the internal state, allowing
+                for variable-length outputs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tools -->
+  <section id="tools" class="py-5">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">Interactive Tools</h2>
+
+      <div class="row g-4">
+        <!-- SHA-3 Hash Generator -->
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title text-primary">🔗 SHA-3 Hash Generator</h5>
+              <div class="mb-3">
+                <label class="form-label" for="hash-input">Enter your text:</label>
+                <textarea id="hash-input" class="form-control" rows="4" placeholder="Type your message here..."
+                  aria-label="SHA-3 input text"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="hash-type">Hash Type:</label>
+                <select id="hash-type" class="form-select w-auto" aria-label="Select SHA-3 variant">
+                  <option value="SHA3-256">SHA3-256</option>
+                  <option value="SHA3-224">SHA3-224</option>
+                  <option value="SHA3-384">SHA3-384</option>
+                  <option value="SHA3-512">SHA3-512</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2">
+                <button onclick="generateHash()" class="btn btn-primary" aria-label="Generate SHA-3 hash">Generate
+                  Hash</button>
+                <button class="btn btn-outline-secondary" id="auto-hash-toggle" onclick="toggleAutoHash()"
+                  aria-label="Toggle auto hash">Auto Hash: On</button>
+                <button class="btn btn-outline-secondary" onclick="copyHashOutput()" aria-label="Copy SHA-3 hash">Copy
+                  Hash</button>
+              </div>
+
+              <div class="mt-3">
+                <label class="form-label">SHA-3 Hash Output:</label>
+                <div id="hash-output" class="p-2 bg-light border rounded min-h-24 hash-output small"
+                  aria-label="SHA-3 hash result">
+                  Your hash will appear here...</div>
+                <div class="mt-2 small text-muted">Hash length: <span id="hash-length">0</span> characters</div>
+              </div>
+
+              <!-- Verify block (keeps original flow) -->
+              <div class="mt-4">
+                <label class="form-label">Verify a hash:</label>
+                <input id="verify-hash-input" class="form-control mb-2" placeholder="Paste hash to verify">
+                <div class="input-group">
+                  <input id="verify-candidate-input" class="form-control" placeholder="Candidate text to test">
+                  <button class="btn btn-info text-white" onclick="verifyHashInline()">Verify</button>
+                </div>
+                <div id="verify-inline-result" class="mt-2 small"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- AES Encrypt/Decrypt Demo -->
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title text-success">🔐 AES Encryption Demo</h5>
+              <div class="mb-3">
+                <label class="form-label">Message to encrypt:</label>
+                <textarea id="encrypt-input" class="form-control" rows="3" placeholder="Enter your secret message..."
+                  aria-label="Message to encrypt"></textarea>
+
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password:</label>
+                <input type="password" id="encrypt-password" class="form-control"
+                  placeholder="Enter encryption password" aria-label="Encryption password">
+
+              </div>
+
+              <div class="d-flex gap-2 mt-2">
+                <button onclick="encryptMessage()" class="btn btn-success" aria-label="Encrypt message">🔒
+                  Encrypt</button>
+                <button onclick="decryptMessage()" class="btn btn-warning" aria-label="Decrypt message">🔓
+                  Decrypt</button>
+                <button onclick="copyEncrypted()" class="btn btn-outline-secondary"
+                  aria-label="Copy encrypted/decrypted text">Copy</button>
+              </div>
+
+              <div class="mt-3">
+                <label class="form-label">Result:</label>
+                <div id="encrypt-output" class="p-2 bg-light border rounded min-h-32 small">Encrypted/decrypted text
+                  will appear here...</div>
+                <div class="mt-2 small text-muted"><span id="encrypt-status">Ready to encrypt or decrypt</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Real-World Applications -->
+  <section id="applications" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">Real-World Applications</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="p-3 bg-gradient rounded-lg">
+            <h5 class="text-primary">🌐 Network Protocols</h5>
+            <ul class="text-muted">
+              <li>TLS/SSL certificates</li>
+              <li>IPsec VPN tunnels</li>
+              <li>DNSSEC validation</li>
+              <li>SSH key fingerprints</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-gradient rounded-lg">
+            <h5 class="text-success">⛓️ Blockchain & Crypto</h5>
+            <ul class="text-muted">
+              <li>Ethereum blockchain</li>
+              <li>Smart contract verification</li>
+              <li>Cryptocurrency wallets</li>
+              <li>NFT authenticity</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-gradient rounded-lg">
+            <h5 class="text-purple">💼 Enterprise Software</h5>
+            <ul class="text-muted">
+              <li>Password hashing</li>
+              <li>File integrity checking</li>
+              <li>Digital document signing</li>
+              <li>API authentication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Implementation Guide -->
+  <section id="implementation" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">Implementation Guide</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body code-block">
+              <pre class="mb-0"><code>import hashlib
+
+# SHA-3 hashing example
+def sha3_hash(message):
+    # Create SHA3-256 hash object
+    sha3 = hashlib.sha3_256()
+    
+    # Update with message bytes
+    sha3.update(message.encode('utf-8'))
+    
+    # Get hexadecimal digest
+    return sha3.hexdigest()
+
+# Usage example
+message = "Hello, SHA-3!"
+hash_value = sha3_hash(message)
+print(f"SHA3-256: {hash_value}")
+
+# Password hashing with salt
+import secrets
+
+def hash_password(password):
+    salt = secrets.token_hex(16)
+    sha3 = hashlib.sha3_256()
+    sha3.update((password + salt).encode())
+    return salt + sha3.hexdigest()</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body code-block">
+              <pre
+                class="mb-0"><code>// Using CryptoJS in Node (example)
+const CryptoJS = require('crypto-js');
+
+// SHA-3 hashing function
+function sha3Hash(message) {
+    return CryptoJS.SHA3(message, {
+        outputLength: 256
+    }).toString();
+}
+
+// Usage example
+const message = "Hello, SHA-3!";
+const hashValue = sha3Hash(message);
+console.log(`SHA3-256: ${hashValue}`);
+
+// Web Crypto API note: SHA-3 support in browsers is limited. Use a polyfill or CryptoJS for SHA-3 in the browser.</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">Frequently Asked Questions</h2>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#a1">Should I use SHA-3 over SHA-2?</button>
+          </h2>
+          <div id="a1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Both SHA-2 and SHA-3 are currently secure. SHA-2 is more widely adopted and
+              faster, while SHA-3 offers better security margins and resistance to certain attack types. Choose
+              SHA-3 for new applications requiring maximum security, or when you need extendable output functions.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">Is
+              SHA-3 quantum-resistant?</button>
+          </h2>
+          <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">SHA-3 offers better quantum resistance than SHA-2 due to its sponge
+              construction, but it's not completely quantum-proof. For post-quantum security, you may need to double
+              the output length (e.g., use SHA3-512 instead of SHA3-256) to maintain equivalent security against quantum
+              attacks.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="q3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">Can
+              SHA-3 be used for password hashing?</button>
+          </h2>
+          <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">While SHA-3 can hash passwords, it's not recommended for direct password
+              storage. Use dedicated password hashing functions like Argon2, bcrypt, or scrypt instead. These are
+              designed to be slow and memory-hard, making brute-force attacks more difficult.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources & Contact -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="h2 text-center mb-4">Contact & Feedback</h2>
+      <div class="row">
+        <div class="col-md-8">
+          <form id="contact-form" action="https://formspree.io/f/mblanrvz" method="POST">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" name="_replyto" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send</button>
+            <div id="contact-status" class="mt-2 small text-muted"></div>
+          </form>
+
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-white rounded-lg border">
+            <p class="mb-1">📧 Email: ankitprakashsharma@gmail.com</p>
+            <p class="mb-0">🐦 Twitter: @SHA3Security</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 bg-dark text-white text-center">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 SHA-3 Security Educational Resource. Built for learning purposes.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="./index.js"></script>
+</body>
+
+</html>
